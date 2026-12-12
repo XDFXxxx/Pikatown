@@ -1,111 +1,30 @@
 # 皮卡堂家具图鉴
 
-纯静态的皮卡堂家具图鉴，收录官方家具库的 15,743 条数据与本地缩略图。无需服务器、无需构建工具，双击 `index.html` 就能离线浏览。
+纯静态的皮卡堂家具图鉴，收录官方家具库的 15,743 条数据与 15,744 张缩略图。无需服务器、无需构建，双击 `index.html` 即可离线浏览。
 
 **在线试用**：https://xdfxxxx.github.io/Pikatown/
 
 ## 功能
 
 - 官方家具数据：名称、描述、分类、价格、交易/互动/动画标签、占地尺寸、互动动作
-- 本地缩略图：15,744 张官方像素图，`file://` 下直接加载
-- 搜索：中文、全拼、首字母，例如「灯笼」「denglong」「dl」；中文走二元组倒排索引
-- 分类与标签：20 个分类、3 类属性、只看收藏
-- 虚拟滚动：1.5 万条数据只渲染视口内的卡片
-- 移动端 4 列 / 2 列切换；PC 端全宽工作台、侧栏筛选、6–10 列自适应、双栏详情
-- 收藏使用 `localStorage` 持久化
-- 检查 GitHub Release 更新：静默检查、红点提醒、更新日志与下载入口
+- 中文、全拼、首字母搜索
+- 分类、标签、收藏和详情页
+- 移动端 4 列 / 2 列切换，PC 端全宽工作台
+- 自动检查 GitHub Release 更新，有新版本时右上角显示红点
 
-## 快速开始
+## 使用
 
-1. 直接打开在线版：https://xdfxxxx.github.io/Pikatown/ ，或在图鉴档案的「版本与更新」里点「在线试用」。
-2. 本地使用：下载或克隆整个目录，确保 `assets/` 与 `index.html` 在同一层。
-3. 双击 `index.html`，或执行：
+- **在线版**：打开上方链接，或在图鉴档案里点「在线试用」。
+- **本地版**：下载或克隆整个目录，确保 `assets/` 与 `index.html` 在同一层，然后双击 `index.html`。不需要启动本地服务器。
 
-   ```bash
-   open index.html
-   ```
+目录约 66 MB，其中 `assets/furni/` 是官方缩略图；移动或压缩时要一起带上。
 
-4. Chrome、Edge、Safari 都可以直接打开；不需要启动本地服务器。
+## 数据说明
 
-整个目录约 66 MB，其中 `assets/furni/` 是 62 MB 的缩略图。移动目录或压缩发布包时，都要把 `assets/` 一起带上。
-
-## 文件结构
-
-```text
-.
-├─ index.html                 页面结构
-├─ styles.css                 样式与响应式布局
-├─ app.js                     列表、搜索、筛选、收藏、更新检查
-├─ data.js                    15,743 条官方家具数据（由脚本生成）
-├─ version.js                 版本号与 GitHub 仓库配置
-├─ assets/furni/              官方缩略图，按代码前缀分目录
-├─ tools/build_catalog.py     官方数据抓取与 data.js 生成脚本
-├─ .nojekyll                  GitHub Pages 静态部署标记
-├─ .github/workflows/release.yml  推送 v* 标签时自动打包 Release
-└─ README.md
-```
-
-## 数据替换
-
-`data.js` 由 `tools/build_catalog.py` 生成，不建议手改。
-
-- 单张图片替换：直接覆盖 `assets/furni/<前缀>/<代码>.png`，保持透明底、正方形即可。
-- 重新抓取官方数据：
-
-  ```bash
-  python3 -m pip install requests pillow pypinyin
-  python3 tools/build_catalog.py
-  ```
-
-  脚本会读取官方资源站 `web.picatown.com` 的配置与缩略图，已存在的图片会自动跳过。脚本里的 `RESLIST_NAME` 是官方资源清单文件名，官方更新后需要同步修改。
-
-- 数据来源：皮卡堂官方 `furniConfig.json`、`decoConfig.json`、`propConfig.json` 与资源包。分类由官方代码前缀归并，并对少量经典家具做了语义修正。
-
-## 版本与更新检查
-
-编辑 `version.js`：
-
-```js
-window.APP_CONFIG = {
-  version: "1.0.1",
-  repo: "XDFXxxx/Pikatown"
-};
-```
-
-需要修改的地方：
-
-- `repo`：当前已配置为 `"XDFXxxx/Pikatown"`。如果你 fork、重命名或迁移仓库，把这里改成新的 `"用户名/仓库名"`。必须是**公开仓库**，否则未登录的浏览器读不到 Release。
-- `version`：发布新版本前改成和标签一致。标签 `v1.1.0` 对应 `version: "1.1.0"`。
-
-更新检查逻辑：
-
-- 页面启动约 2 秒后静默请求 `https://api.github.com/repos/{repo}/releases/latest`
-- 读取 `tag_name`，去掉 `v` 前缀后与本地 `version` 做语义化比较
-- 6 小时内只检查一次，结果缓存在 `localStorage`
-- 有新版本时，右上角「图鉴」胶囊出现红点；打开图鉴档案可以看到版本号、状态和「检查更新」按钮
-- 更新弹窗展示版本号、Release 说明与下载按钮；优先使用 `assets[0].browser_download_url`，没有附件时回退到 `main.zip`
-- 仓库没有 Release、接口 404、限流 403、断网或跨域失败都会给出提示，不影响本地浏览
-- 未填写 `repo` 时不会发起请求，只提示去配置
-
-注意：
-
-- GitHub 未登录接口限流是每小时 60 次，6 小时缓存足够日常使用。
-- `file://` 下 Chrome 可以正常请求 GitHub API；部分浏览器会拦截跨域请求，失败时更新检查不可用，但图鉴本身不受影响。需要稳定检查时，建议用 GitHub Pages 以 HTTPS 打开。
-- 私有仓库无法在浏览器中匿名读取 Release，更新检查会失败。
-
-## 常见问题
-
-**图片不显示？**  
-确认 `assets/` 与 `index.html` 在同一目录，文件名大小写一致。
-
-**检查更新一直失败？**  
-检查 `version.js` 的 `repo` 是否填写、仓库是否公开、是否已有 Release；GitHub 接口限流时可以稍后再试。离线状态下不会影响图鉴浏览。
-
-**全屏按钮没反应？**  
-全屏使用浏览器 Fullscreen API，部分浏览器会拦截；可以用 F11（Windows/Linux）或 `⌃⌘F`（macOS）。
-
-**为什么 Release 包这么大？**  
-因为包含了 15,744 张官方缩略图；这是离线可用的前提。
+- `data.js` 是 15,743 条官方家具数据，由 `tools/build_catalog.py` 生成，不建议手改。
+- 替换单张图片：覆盖 `assets/furni/<前缀>/<代码>.png`。
+- 数据来源：皮卡堂官方 `furniConfig.json`、`decoConfig.json`、`propConfig.json` 与资源包。
+- 版本与仓库配置在 `version.js`；图鉴档案里可以查看当前版本、在线试用和检查更新。
 
 ## 版权说明
 
