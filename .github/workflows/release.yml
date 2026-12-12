@@ -31,11 +31,11 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          name: "皮卡堂家具图鉴 ${GITHUB_REF_NAME}"
+          name: "皮卡堂家具图鉴 ${{ github.ref_name }}"
           body: |
-            ## 皮卡堂家具图鉴 ${GITHUB_REF_NAME}
+            ## 皮卡堂家具图鉴 ${{ github.ref_name }}
 
-            下载 `pikatown-furniture-${GITHUB_REF_NAME}.zip`，解压后双击 `index.html` 即可离线使用。
+            下载 `pikatown-furniture-${{ github.ref_name }}.zip`，解压后双击 `index.html` 即可离线使用。
 
             更新检查会读取本 Release 的 tag 和第一个附件。
           files: pikatown-furniture-${{ github.ref_name }}.zip
