@@ -27,7 +27,7 @@
 
 4. Chrome、Edge、Safari 都可以直接打开；不需要启动本地服务器。
 
-整个目录约 66 MB，其中 `assets/furni/` 是 62 MB 的缩略图。移动目录、压缩、上传 GitHub 时都要把 `assets/` 一起带上。
+整个目录约 66 MB，其中 `assets/furni/` 是 62 MB 的缩略图。移动目录或压缩发布包时，都要把 `assets/` 一起带上。
 
 ## 文件结构
 
