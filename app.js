@@ -159,6 +159,7 @@
     updateStatus: $('#updateStatus'),
     checkUpdateBtn: $('#checkUpdateBtn'),
     repoLink: $('#repoLink'),
+    liveLink: $('#liveLink'),
     updateOverlay: $('#updateOverlay'),
     updateTitle: $('#updateTitle'),
     updateSub: $('#updateSub'),
@@ -907,6 +908,12 @@
     return pa.pre > pb.pre ? 1 : -1;
   }
 
+  function pagesUrl() {
+    if (!REPO_CONFIGURED) return '';
+    var parts = APP_REPO.split('/');
+    return 'https://' + parts[0].toLowerCase() + '.github.io/' + parts[1] + '/';
+  }
+
   function refreshUpdateUI() {
     if (els.appVersion) els.appVersion.textContent = 'v' + APP_VERSION;
 
@@ -918,6 +925,15 @@
         els.repoLink.hidden = false;
       } else {
         els.repoLink.hidden = true;
+      }
+    }
+
+    if (els.liveLink) {
+      if (REPO_CONFIGURED) {
+        els.liveLink.href = pagesUrl();
+        els.liveLink.hidden = false;
+      } else {
+        els.liveLink.hidden = true;
       }
     }
 
