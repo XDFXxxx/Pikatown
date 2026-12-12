@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#fdf3f7">
+  <title>皮卡堂家具图鉴</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="phone">
+
+      <!-- ================= 载入遮罩 ================= -->
+      <div class="boot" id="boot" role="status" aria-live="polite">
+        <div class="boot-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="boot-title">家具图鉴</p>
+        <p class="boot-sub">正在载入家具资料…</p>
+      </div>
+
+      <!-- ================= 顶部栏 ================= -->
+      <header class="topbar">
+        <button class="icon-btn" id="homeBtn" type="button" aria-label="回到首页并重置全部筛选" title="回到首页">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.5 10.6 12 3.4l8.5 7.2"></path>
+            <path d="M5.6 9.4V20h12.8V9.4"></path>
+            <path d="M10 20v-5.4h4V20"></path>
+          </svg>
+        </button>
+
+        <h1 class="app-title">家具图鉴</h1>
+
+        <button class="capsule" id="infoBtn" type="button" aria-haspopup="dialog" title="图鉴统计与使用说明">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 19V10"></path>
+            <path d="M12 19V5"></path>
+            <path d="M19 19v-6"></path>
+          </svg>
+          <span>图鉴</span>
+          <span class="update-dot" id="updateDot" hidden aria-label="有可用更新"></span>
+        </button>
+
+        <button class="icon-btn fullscreen-btn" id="fullscreenBtn" type="button" aria-label="进入全屏" title="进入全屏">
+          <svg id="fullscreenIcon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H3v5"></path>
+            <path d="M16 3h5v5"></path>
+            <path d="M8 21H3v-5"></path>
+            <path d="M16 21h5v-5"></path>
+          </svg>
+        </button>
+      </header>
+
+      <!-- ================= 内容区 ================= -->
+      <main class="content" id="content">
+
+        <!-- PC 侧栏筛选 -->
+        <aside class="sidebar" id="sidebar" aria-label="分类与筛选">
+          <div class="side-head">
+            <h2 class="side-title">筛选</h2>
+            <button class="side-reset" id="sidebarReset" type="button">重置</button>
+          </div>
+
+          <div class="side-block">
+            <h3 class="side-label">分类</h3>
+            <div class="side-cats" id="sidebarCats"></div>
+          </div>
+
+          <div class="side-block">
+            <h3 class="side-label">属性标签</h3>
+            <div class="side-tags" id="sidebarTags"></div>
+          </div>
+
+          <div class="side-block">
+            <label class="switch-row switch-row--side">
+              <span>只看已收藏</span>
+              <input type="checkbox" id="sidebarFavToggle">
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <p class="side-stat"><span id="sidebarTotal">0</span> 件家具 · 已收藏 <span id="sidebarFavCount">0</span></p>
+          </div>
+
+          <p class="side-note">官方数据 · 仅供本地学习展示</p>
+        </aside>
+
+        <div class="main-col">
+
+        <!-- 搜索与工具 -->
+        <section class="toolbar" id="toolbar" aria-label="搜索与视图工具">
+          <div class="search" role="search">
+            <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6"></circle>
+              <path d="m15 15 4.2 4.2"></path>
+            </svg>
+            <input id="searchInput" type="search" placeholder="搜索皮卡堂家具..." aria-label="搜索家具" autocomplete="off" spellcheck="false">
+            <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>✕</button>
+            <button class="search-submit" id="searchBtn" type="button">搜索</button>
+          </div>
+
+          <button class="tool-btn" id="viewBtn" type="button" aria-pressed="false" title="切换紧凑主图 / 详情模式">
+            <svg id="viewIcon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect>
+              <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect>
+              <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect>
+              <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>主图</span>
+            <span class="mode-badge" id="modeBadge">4</span>
+          </button>
+
+          <button class="tool-btn" id="filterBtn" type="button" aria-haspopup="dialog" title="标签与收藏筛选">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6h16l-6.2 7.3V19l-3.6 1.8v-7.5L4 6Z"></path>
+            </svg>
+            <span>筛选</span>
+            <span class="filter-dot" id="filterDot" hidden></span>
+          </button>
+        </section>
+
+        <!-- 分类与排序 -->
+        <section class="filters-row" id="filtersRow" aria-label="分类与排序">
+          <nav class="cats" id="cats" aria-label="家具分类"></nav>
+
+          <div class="sort-wrap">
+            <button class="sort-btn" id="sortBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span id="sortLabel">随机</span>
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="sort-menu" id="sortMenu" role="listbox" aria-label="排序方式">
+              <button class="sort-item" type="button" role="option" data-sort="random">随机打乱</button>
+              <button class="sort-item" type="button" role="option" data-sort="default">默认排序</button>
+              <button class="sort-item" type="button" role="option" data-sort="name">按名称排序</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 结果统计 -->
+        <div class="result-meta">
+          <span id="resultCount">共 0 件家具</span>
+          <span id="favMeta">已收藏 0</span>
+        </div>
+
+        <!-- 家具网格 -->
+        <section class="grid" id="grid" aria-label="家具列表"></section>
+
+        <!-- 空状态 -->
+        <div class="empty" id="empty" hidden>
+          <div class="empty-face">( ･_･ )</div>
+          <p class="empty-title">没有找到这件家具</p>
+          <p class="empty-sub">换个关键词，或者把筛选放宽一点</p>
+          <button class="btn btn-primary" id="emptyReset" type="button">重置全部筛选</button>
+        </div>
+
+        <p class="footnote">官方数据与缩略图 · 仅供本地学习展示</p>
+
+        </div><!-- /.main-col -->
+      </main>
+
+      <!-- ================= 详情弹窗 ================= -->
+      <div class="overlay" id="detailOverlay" aria-hidden="true">
+        <section class="sheet detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detailName">
+          <div class="grabber" aria-hidden="true"></div>
+          <button class="sheet-close" type="button" data-close aria-label="关闭详情">✕</button>
+          <div id="detailBody"></div>
+        </section>
+      </div>
+
+      <!-- ================= 筛选面板 ================= -->
+      <div class="overlay" id="filterOverlay" aria-hidden="true">
+        <section class="sheet filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filterTitle">
+          <div class="grabber" aria-hidden="true"></div>
+          <button class="sheet-close" type="button" data-close aria-label="关闭筛选">✕</button>
+          <h2 class="sheet-title" id="filterTitle">筛选</h2>
+          <p class="sheet-sub">按属性标签和收藏状态缩小范围</p>
+
+          <h3 class="block-title">分类</h3>
+          <div class="chip-row chip-row--cats" id="catFilters"></div>
+
+          <h3 class="block-title">属性标签</h3>
+          <div class="chip-row" id="tagFilters"></div>
+
+          <h3 class="block-title">收藏</h3>
+          <label class="switch-row">
+            <span>只看已收藏</span>
+            <input type="checkbox" id="favOnlyToggle">
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+
+          <div class="sheet-actions">
+            <button class="btn btn-ghost" id="filterReset" type="button">清空筛选</button>
+            <button class="btn btn-primary" id="filterApply" type="button">查看 <span id="filterCount">0</span> 件</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= 图鉴档案 ================= -->
+      <div class="overlay" id="infoOverlay" aria-hidden="true">
+        <section class="sheet info-sheet" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+          <div class="grabber" aria-hidden="true"></div>
+          <button class="sheet-close" type="button" data-close aria-label="关闭图鉴档案">✕</button>
+          <h2 class="sheet-title" id="infoTitle">图鉴档案</h2>
+          <p class="sheet-sub">皮卡堂家具图鉴 · 本地收藏</p>
+
+          <div class="stats">
+            <div class="stat">
+              <strong id="statTotal">0</strong>
+              <span>家具</span>
+            </div>
+            <div class="stat">
+              <strong id="statCats">0</strong>
+              <span>分类</span>
+            </div>
+            <div class="stat">
+              <strong id="statFav">0</strong>
+              <span>收藏</span>
+            </div>
+          </div>
+
+          <h3 class="block-title">版本与更新</h3>
+          <div class="update-row">
+            <div class="update-info">
+              <strong id="appVersion">v1.0.0</strong>
+              <span id="updateStatus">尚未检查更新</span>
+            </div>
+            <button class="btn btn-ghost update-check" id="checkUpdateBtn" type="button">检查更新</button>
+          </div>
+          <a class="update-repo" id="repoLink" href="https://github.com/" target="_blank" rel="noopener" hidden>在 GitHub 查看仓库</a>
+
+          <h3 class="block-title">分类分布</h3>
+          <div class="bars" id="catBars"></div>
+
+          <h3 class="block-title">使用说明</h3>
+          <ul class="tips">
+            <li>搜索支持中文、全拼和首字母，例如「灯笼」「denglong」「dl」。</li>
+            <li>列表只渲染视口内的卡片，一万多条家具也能流畅滚动。</li>
+            <li>收藏保存在浏览器 localStorage 中，清理浏览数据会一并清空。</li>
+            <li>数据与缩略图来自皮卡堂官方资源站，版权归官方所有；仅供本地学习与展示，请勿公开分发。</li>
+          </ul>
+
+          <div class="sheet-actions">
+            <button class="btn btn-ghost" id="resetFromInfo" type="button">重置筛选</button>
+            <button class="btn btn-primary" type="button" data-close>知道了</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= 更新提示 ================= -->
+      <div class="overlay" id="updateOverlay" aria-hidden="true">
+        <section class="sheet update-sheet" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
+          <div class="grabber" aria-hidden="true"></div>
+          <button class="sheet-close" type="button" data-close aria-label="关闭更新提示">✕</button>
+          <h2 class="sheet-title" id="updateTitle">发现新版本</h2>
+          <p class="sheet-sub" id="updateSub"></p>
+          <div class="release-notes" id="releaseNotes"></div>
+          <div class="sheet-actions">
+            <button class="btn btn-ghost" type="button" data-close>稍后</button>
+            <a class="btn btn-primary" id="downloadBtn" href="https://github.com/" target="_blank" rel="noopener">下载最新版</a>
+          </div>
+          <a class="update-repo" id="updateRepoLink" href="https://github.com/" target="_blank" rel="noopener">前往 GitHub 仓库</a>
+        </section>
+      </div>
+
+      <!-- 轻提示 -->
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    </div>
+  </div>
+
+  <script src="version.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

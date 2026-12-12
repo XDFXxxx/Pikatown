@@ -1,0 +1,42 @@
+name: Release
+
+"on":
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          if ! grep -qE "version:[[:space:]]*\"${TAG}\"" version.js; then
+            echo "::warning::version.js 中的 version 与标签 ${GITHUB_REF_NAME} 不一致，请先更新版本号"
+          fi
+
+      - name: Package static site
+        run: |
+          zip -r -q "pikatown-furniture-${GITHUB_REF_NAME}.zip" \
+            index.html styles.css data.js app.js version.js README.md assets
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "皮卡堂家具图鉴 ${GITHUB_REF_NAME}"
+          body: |
+            ## 皮卡堂家具图鉴 ${GITHUB_REF_NAME}
+
+            下载 `pikatown-furniture-${GITHUB_REF_NAME}.zip`，解压后双击 `index.html` 即可离线使用。
+
+            更新检查会读取本 Release 的 tag 和第一个附件。
+          files: pikatown-furniture-${{ github.ref_name }}.zip
+          generate_release_notes: true

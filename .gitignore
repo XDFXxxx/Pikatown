@@ -1,0 +1,24 @@
+# macOS / Windows
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时文件与日志
+*.log
+*.tmp
+*.temp
+*.swp
+pikatown-furniture-*.zip
+
+# 本地备份与构建缓存
+.backup-v1/
+__pycache__/
+*.pyc
+tools/cache/
+node_modules/
+.env
+.env.*
+
+# 编辑器
+.idea/
+.vscode/
